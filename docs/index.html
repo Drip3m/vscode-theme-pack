@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hermes Dark Theme Pack — Premium VS Code Themes</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.6;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Container ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+      border-bottom: 1px solid #21262d;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff8844, #82aaff, #00ff48);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: #8b949e;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+    .hero .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f0f6fc;
+      margin-bottom: 8px;
+    }
+    .hero .price span { color: #58a6ff; }
+    .btn {
+      display: inline-block;
+      padding: 16px 48px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff8844, #ff6b35);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(255, 136, 68, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(255, 136, 68, 0.45);
+      text-decoration: none;
+    }
+    .btn-primary .paypal-icon {
+      display: inline-block;
+      margin-right: 8px;
+      font-size: 1.4rem;
+    }
+    .hero .subtitle {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #484f58;
+    }
+
+    /* ── Theme Cards ── */
+    .themes-section {
+      padding: 80px 0;
+    }
+    .themes-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 48px;
+      color: #f0f6fc;
+    }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .theme-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .theme-card:hover {
+      border-color: #30363d;
+      transform: translateY(-4px);
+    }
+    .theme-preview {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .theme-preview code {
+      position: relative;
+      z-index: 1;
+      text-align: left;
+      line-height: 1.8;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+    .theme-preview--night-owl {
+      background: #011627;
+      color: #d6deeb;
+    }
+    .theme-preview--night-owl .kw { color: #c792ea; }
+    .theme-preview--night-owl .fn { color: #82aaff; }
+    .theme-preview--night-owl .str { color: #addb67; }
+    .theme-preview--night-owl .num { color: #f78c6c; }
+    .theme-preview--night-owl .cm { color: #637777; font-style: italic; }
+
+    .theme-preview--matrix {
+      background: #000804;
+      color: #00cc41;
+    }
+    .theme-preview--matrix .kw { color: #00ff48; font-weight: bold; }
+    .theme-preview--matrix .fn { color: #66ffaa; }
+    .theme-preview--matrix .str { color: #99ffbb; }
+    .theme-preview--matrix .num { color: #33ff77; }
+    .theme-preview--matrix .cm { color: #004d1a; font-style: italic; }
+
+    .theme-preview--ember {
+      background: #1a0f0a;
+      color: #e8c9a0;
+    }
+    .theme-preview--ember .kw { color: #ff8844; font-weight: bold; }
+    .theme-preview--ember .fn { color: #ffaa66; }
+    .theme-preview--ember .str { color: #e8a87c; }
+    .theme-preview--ember .num { color: #ff8844; }
+    .theme-preview--ember .cm { color: #6b4730; font-style: italic; }
+
+    .theme-card-body {
+      padding: 20px 24px 24px;
+    }
+    .theme-card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #f0f6fc;
+    }
+    .theme-card-body p {
+      font-size: 0.9rem;
+      color: #8b949e;
+      margin-bottom: 4px;
+    }
+    .theme-card-body .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .badge-purple { background: #792ee930; color: #c792ea; }
+    .badge-green { background: #00ff4830; color: #33ff77; }
+    .badge-orange { background: #ff884430; color: #ffaa66; }
+
+    /* ── Features ── */
+    .features-section {
+      padding: 60px 0;
+      background: #161b22;
+      border-top: 1px solid #21262d;
+      border-bottom: 1px solid #21262d;
+    }
+    .features-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #f0f6fc;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .feature {
+      text-align: center;
+      padding: 24px;
+    }
+    .feature .emoji {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .feature h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #f0f6fc;
+    }
+    .feature p {
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 80px 0;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: 2rem;
+      color: #f0f6fc;
+      margin-bottom: 12px;
+    }
+    .cta-section p {
+      color: #8b949e;
+      margin-bottom: 32px;
+      font-size: 1.1rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      border-top: 1px solid #21262d;
+      color: #484f58;
+      font-size: 0.85rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .theme-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero { padding: 60px 0 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="container">
+      <h1>Hermes Dark Theme Pack</h1>
+      <p>Three meticulously crafted dark themes for VS Code. Night Owl, Matrix Code, and Ember Glow — one perfect theme for every coding session.</p>
+      <div class="price"><span>$3</span></div>
+      <a href="https://paypal.me/quisware/3" class="btn btn-primary" target="_blank" rel="noopener">
+        <span class="paypal-icon">&#9733;</span> Buy Now — $3 via PayPal
+      </a>
+      <p class="subtitle">One-time purchase · Lifetime updates · MIT licensed</p>
+    </div>
+  </section>
+
+  <!-- ═══ THEMES ═══ -->
+  <section class="themes-section" id="themes">
+    <div class="container">
+      <h2>Choose Your Vibe</h2>
+      <div class="theme-grid">
+
+        <!-- Night Owl -->
+        <div class="theme-card">
+          <div class="theme-preview theme-preview--night-owl">
+            <code>
+<span class="cm">// Late night vibes</span>
+<span class="kw">import</span> { <span class="fn">Component</span> } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);
+  <span class="kw">return</span> <span class="str">`Count: ${count}`</span>;
+}
+            </code>
+          </div>
+          <div class="theme-card-body">
+            <h3>🦉 Hermes Night Owl</h3>
+            <p>Deep purple &amp; blue indigo theme</p>
+            <p><small>Background: #011627 · Accent: #82aaff</small></p>
+            <span class="badge badge-purple">Purple · Blue · Dark Indigo</span>
+          </div>
+        </div>
+
+        <!-- Matrix -->
+        <div class="theme-card">
+          <div class="theme-preview theme-preview--matrix">
+            <code>
+<span class="cm"># Wake up, Neo...</span>
+<span class="kw">def</span> <span class="fn">decode</span>(<span class="fn">matrix</span>):
+    <span class="kw">for</span> row <span class="kw">in</span> matrix:
+        <span class="kw">if</span> <span class="fn">is_truth</span>(row):
+            <span class="kw">return</span> <span class="str">"freedom"</span>
+    <span class="kw">return</span> <span class="num">0xNULL</span>
+            </code>
+          </div>
+          <div class="theme-card-body">
+            <h3>🌿 Hermes Matrix Code</h3>
+            <p>Green-on-black cyberpunk theme</p>
+            <p><small>Background: #000804 · Accent: #00ff48</small></p>
+            <span class="badge badge-green">Neon Green · Black · Mint</span>
+          </div>
+        </div>
+
+        <!-- Ember -->
+        <div class="theme-card">
+          <div class="theme-preview theme-preview--ember">
+            <code>
+<span class="cm">// Warm glow</span>
+<span class="kw">func</span> <span class="fn">main</span>() {
+    <span class="fn">log</span>.<span class="fn">Println</span>(<span class="str">"Hello, ember"</span>)
+    <span class="kw">for</span> i := <span class="num">0</span>; i &lt; <span class="num">5</span>; i++ {
+        <span class="kw">go</span> <span class="fn">process</span>(i)
+    }
+}
+            </code>
+          </div>
+          <div class="theme-card-body">
+            <h3>🔥 Hermes Ember Glow</h3>
+            <p>Warm amber &amp; orange dark theme</p>
+            <p><small>Background: #1a0f0a · Accent: #ff8844</small></p>
+            <span class="badge badge-orange">Amber · Orange · Earthy</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURES ═══ -->
+  <section class="features-section">
+    <div class="container">
+      <h2>Why You'll Love It</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <span class="emoji">🎨</span>
+          <h4>Full Semantic Highlighting</h4>
+          <p>Every theme includes semantic token colors for the best VS Code experience with TypeScript, Python, Rust, and more.</p>
+        </div>
+        <div class="feature">
+          <span class="emoji">🧩</span>
+          <h4>Complete Interface Coverage</h4>
+          <p>Every UI element hand-tuned — sidebar, activity bar, tabs, status bar, inputs, dropdowns, scrollbars, and more.</p>
+        </div>
+        <div class="feature">
+          <span class="emoji">👁️</span>
+          <h4>Eye Strain Reduction</h4>
+          <p>Carefully chosen contrast ratios and color harmonies reduce eye fatigue during long coding sessions.</p>
+        </div>
+        <div class="feature">
+          <span class="emoji">🌙</span>
+          <h4>3 Unique Dark Themes</h4>
+          <p>Three distinctly different dark palettes so you can switch based on your mood, environment, or project.</p>
+        </div>
+        <div class="feature">
+          <span class="emoji">🔧</span>
+          <h4>Works Everywhere</h4>
+          <p>Compatible with VS Code 1.60+. Perfect for JavaScript, TypeScript, Python, Go, Rust, C++, and 50+ languages.</p>
+        </div>
+        <div class="feature">
+          <span class="emoji">💎</span>
+          <h4>Premium Quality</h4>
+          <p>Professional-grade themes crafted with attention to every detail, from bracket colors to minimap styling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="cta-section" id="buy">
+    <div class="container">
+      <h2>Get the Pack</h2>
+      <p>Three premium themes for the price of a coffee. Lifetime updates included.</p>
+      <a href="https://paypal.me/quisware/3" class="btn btn-primary" target="_blank" rel="noopener">
+        <span class="paypal-icon">&#9733;</span> Buy Now — $3 via PayPal
+      </a>
+      <p class="subtitle" style="margin-top: 16px; color: #484f58;">
+        <a href="https://paypal.me/quisware/3">paypal.me/quisware/3</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Hermes Themes. MIT License. Made with &#9829; for developers.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
